@@ -24,6 +24,12 @@ type EpisodeData = {
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
+const SEASON_ZH = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+export function seasonLabelZh(season: number) {
+  return SEASON_ZH[season] ?? String(season);
+}
+
 export function isUpcoming(data: {status?: string}) {
   return data.status === 'upcoming';
 }

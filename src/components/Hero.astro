@@ -1,7 +1,7 @@
 ---
 import SealCover from './SealCover.astro';
 import {isEnglishPath} from '../lib/locale';
-import {episodeCopy, isUpcoming} from '../lib/episode';
+import {episodeCopy, isUpcoming, seasonLabelZh} from '../lib/episode';
 
 const {episode} = Astro.props;
 const en = isEnglishPath(Astro.url.pathname);
@@ -10,7 +10,7 @@ const upcoming = isUpcoming(episode.data);
 const href = en ? `/en/interviews/${episode.id}` : `/interviews/${episode.id}`;
 const filterBase = en ? '/en/interviews' : '/interviews';
 const eyebrow = upcoming
-  ? (en ? `Coming soon · No. ${episode.data.episodeNumber}` : `即将发布 · 第 ${episode.data.episodeNumber} 期`)
+  ? (en ? `Season ${episode.data.season} · No. ${episode.data.episodeNumber} · Coming soon` : `第${seasonLabelZh(episode.data.season)}季 · 第 ${episode.data.episodeNumber} 期 · 即将发布`)
   : (en ? 'Featured conversation' : '本期特稿 · 经邦论策');
 const cta = upcoming
   ? (en ? 'Read the preview →' : '查看本期预告 →')

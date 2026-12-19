@@ -3,7 +3,7 @@ import {getCollection, render} from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SealCover from '../../../components/SealCover.astro';
 import EpisodeCard from '../../../components/EpisodeCard.astro';
-import {episodeCopy, isUpcoming} from '../../../lib/episode';
+import {episodeCopy, isUpcoming, seasonLabelZh} from '../../../lib/episode';
 
 export async function getStaticPaths() {
   return (await getCollection('episodes')).map(episode => ({params: {episode: episode.id}, props: {episode}}));
@@ -14,7 +14,7 @@ const parts = (await getCollection('parts')).filter(p => p.data.episode.id === e
 const full = (await getCollection('fulls')).find(entry => entry.id === episode.id);
 const copy = episodeCopy(episode.data, 'zh');
 const upcoming = isUpcoming(episode.data);
-const seasonLabel = ['', '一', '二', '三', '四', '五', '六'][episode.data.season] ?? String(episode.data.season);
+const seasonLabel = seasonLabelZh(episode.data.season);
 // An upcoming episode's Markdown body is its preview.
 const Preview = upcoming ? (await render(episode)).Content : undefined;
 ---

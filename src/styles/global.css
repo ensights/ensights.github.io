@@ -18,5 +18,5 @@
 html[lang="en"]{--serif:Iowan Old Style,"Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Songti SC",serif}
 html[lang="en"] body{letter-spacing:.004em}
 html[lang="en"] .episode-intro h1 small{max-width:28em;margin-top:.55em;font:14px/1.55 var(--sans);letter-spacing:.04em;text-transform:none}
-html[lang="en"] .season-copy h2{max-width:14em}
+
 @media(max-width:640px){.lang-switch{padding-left:10px;gap:6px;font-size:11px}.en-brief{font-size:17px}.archive-note{font-size:16px}}

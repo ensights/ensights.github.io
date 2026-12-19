@@ -1,6 +1,5 @@
 ---
 import {getCollection} from 'astro:content';
-import SeasonTwoTeaser from '../../components/SeasonTwoTeaser.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import EpisodeCard from '../../components/EpisodeCard.astro';
@@ -58,6 +57,4 @@ const seasonOne = episodes.filter(episode => episode.data.season === 1).sort((a,
     <blockquote>“Not only what was concluded, but where a research life began and how a judgment took shape.”</blockquote>
     <p>These are conversations with economists on craft, institutions, and public reason. When a conversation is held in English, the English text is the record. When it is held in Chinese, the Chinese text is the record, and the English page offers a brief.</p>
   </section>
-
-  <SeasonTwoTeaser/>
 </BaseLayout>

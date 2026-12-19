@@ -1,6 +1,5 @@
 ---
 import {getCollection} from 'astro:content';
-import SeasonTwoTeaser from '../../../components/SeasonTwoTeaser.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Hero from '../../../components/Hero.astro';
 import EpisodeCard from '../../../components/EpisodeCard.astro';
@@ -21,7 +20,6 @@ const fields = [...new Set(episodes.flatMap(episode => episodeCopy(episode.data,
     {fields.map(field => <a href={`/en/interviews/?field=${encodeURIComponent(field)}`} data-field={field}>{field}</a>)}
   </nav>
   <Hero episode={latest}/>
-  <SeasonTwoTeaser/>
   <section class="section archive-section">
     <div class="section-head">
       <div>
