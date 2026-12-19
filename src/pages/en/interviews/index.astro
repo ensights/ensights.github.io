@@ -13,8 +13,8 @@ const fields = [...new Set(episodes.flatMap(episode => episodeCopy(episode.data,
 <BaseLayout title="Conversations">
   <header class="page-intro en-lead">
     <p class="eyebrow">Jingbang Lunce · Archive</p>
-    <h1>Economics does not only happen in models</h1>
-    <p class="lead">From the accident of a first field, to the craft of a paper, to a judgment offered in public. Season One is in Chinese; the English pages are briefs. Season Two will also be conducted in English.</p>
+    <h1>Economics is not made only in models</h1>
+    <p class="lead">From the accident of a first field, to the craft of a paper, to a judgment offered in public. Season One was recorded in Chinese, and its English pages are briefs. Season Two will include conversations held in English.</p>
   </header>
   <nav class="filters" aria-label="Filter by field">
     <a class="on" href="/en/interviews/" data-field="">All</a>
@@ -38,7 +38,8 @@ const fields = [...new Set(episodes.flatMap(episode => episodeCopy(episode.data,
             eyebrow={`No. ${episode.data.episodeNumber} · ${copy.guest}`}
             title={copy.title}
             summary={copy.summary}
-            cta={episode.data.primaryLanguage === 'en' ? 'Read the interview →' : 'Read the brief →'}
+            cta={episode.data.status === 'upcoming' ? 'Read the preview →' : episode.data.primaryLanguage === 'en' ? 'Read the interview →' : 'Read the brief →'}
+            badge={episode.data.status === 'upcoming' ? 'Coming soon' : undefined}
             sealTitle={episode.data.sealTitle}
             guest={episode.data.guest}
             episodeNumber={episode.data.episodeNumber}

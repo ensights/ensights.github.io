@@ -2,17 +2,22 @@
 import {getCollection} from 'astro:content';
 import SeasonTwoTeaser from '../../components/SeasonTwoTeaser.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
 import EpisodeCard from '../../components/EpisodeCard.astro';
 import {episodeCopy} from '../../lib/episode';
 
-const episodes = (await getCollection('episodes')).sort((a, b) => a.data.episodeNumber - b.data.episodeNumber);
+const episodes = await getCollection('episodes');
+const latest = [...episodes].sort((a, b) => b.data.episodeNumber - a.data.episodeNumber)[0];
+const seasonOne = episodes.filter(episode => episode.data.season === 1).sort((a, b) => a.data.episodeNumber - b.data.episodeNumber);
 ---
 <BaseLayout title="Conversations with economists">
   <header class="page-intro en-lead">
     <p class="eyebrow">Jingbang Lunce · Insights</p>
     <h1>A long-form interview series on how economists form judgment.</h1>
-    <p class="lead">Produced by the Chinese Economists Society. Season One is complete. Season Two is inviting scholars — in Chinese and in English.</p>
+    <p class="lead">Produced by the Chinese Economists Society. Season One, eight conversations in Chinese, is complete. Season Two opens with Xiaohong Chen of Yale.</p>
   </header>
+
+  <Hero episode={latest}/>
 
   <section class="section home-archive">
     <div class="section-head">
@@ -22,9 +27,9 @@ const episodes = (await getCollection('episodes')).sort((a, b) => a.data.episode
       </div>
       <a class="text-link" href="/en/interviews">See the archive →</a>
     </div>
-    <p class="archive-note">The full record of Season One is in Chinese. What follows in English is an editorial brief: who spoke, what the conversation asked, and why it is more than a regional story.</p>
+    <p class="archive-note">Season One was recorded in Chinese, and the Chinese text is the record. Each English page is an editorial brief: who spoke, what the conversation asked, and why it matters beyond its setting.</p>
     <div class="grid archive-grid">
-      {episodes.map(episode => {
+      {seasonOne.map(episode => {
         const copy = episodeCopy(episode.data, 'en');
         return (
           <EpisodeCard
@@ -50,8 +55,8 @@ const episodes = (await getCollection('episodes')).sort((a, b) => a.data.episode
 
   <section class="manifesto">
     <p class="eyebrow">Why this series</p>
-    <blockquote>“Not only the conclusion, but where a research life began, and how a judgment was formed.”</blockquote>
-    <p>These are conversations with economists — on craft, institutions, and public reason. When the talk is in English, English is the record. When it is in Chinese, Chinese is the record, and English offers a brief.</p>
+    <blockquote>“Not only what was concluded, but where a research life began and how a judgment took shape.”</blockquote>
+    <p>These are conversations with economists on craft, institutions, and public reason. When a conversation is held in English, the English text is the record. When it is held in Chinese, the Chinese text is the record, and the English page offers a brief.</p>
   </section>
 
   <SeasonTwoTeaser/>

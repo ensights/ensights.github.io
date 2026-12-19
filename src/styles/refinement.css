@@ -47,3 +47,10 @@ h1,h2,h3,blockquote{font-family:var(--display);font-weight:600;text-wrap:balance
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-cover,.card{transition:none}}
 
+
+/* Upcoming-episode preview, recording details and photo credits */
+.card-badge{display:inline-block;margin-left:.7em;padding:1px 7px;border:1px solid currentColor;border-radius:2px;letter-spacing:.08em;vertical-align:1px}
+.record-meta{color:var(--muted);font-size:14px;letter-spacing:.02em}
+.photo-credit{margin-top:14px;color:var(--muted);font-size:12px;letter-spacing:.03em}
+.preview-body p{max-width:42em;margin:0 0 1.1em;line-height:1.9}
+.full-feature>div>p.coming-soon{color:inherit;font-weight:600}

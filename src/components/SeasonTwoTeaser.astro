@@ -1,19 +1,33 @@
 ---
+import {getCollection} from 'astro:content';
 import BrandMark from './BrandMark.astro';
 import {isEnglishPath} from '../lib/locale';
 const en = isEnglishPath(Astro.url.pathname);
-const href = en ? '/en/interviews#season-two' : '/interviews/#season-two';
+// Point the teaser at the next upcoming episode, if there is one.
+const episodes = await getCollection('episodes');
+const next = episodes
+  .filter(episode => episode.data.status === 'upcoming')
+  .sort((a, b) => a.data.episodeNumber - b.data.episodeNumber)[0];
+const opensSeason = !!next && !episodes.some(e => e.data.season === next.data.season && e.data.episodeNumber < next.data.episodeNumber);
+const href = next
+  ? (en ? `/en/interviews/${next.id}` : `/interviews/${next.id}`)
+  : (en ? '/en/interviews#season-two' : '/interviews/#season-two');
+const cta = !next
+  ? (en ? 'See the Season Two preview →' : '查看第二季预告 →')
+  : opensSeason
+    ? (en ? 'Preview the Season Two opener →' : '查看第二季首期预告 →')
+    : (en ? `Preview the next conversation: ${next.data.guestEn} →` : `查看下一期预告：${next.data.guest} →`);
 ---
 <section class="season-two-preview" id="season-two" aria-label={en ? 'Season Two preview' : '第二季预告'}>
   <div class="season-copy">
     <p class="eyebrow">{en ? 'Season Two' : '第二季预告'}</p>
     <h2>{en ? 'The conversation continues — in Chinese and in English' : '继续追问，学问如何成为一种人生'}</h2>
     {en ? (
-      <p>Season Two follows the same three questions: origin, craft, and judgment. Some conversations will be in Chinese; some will be in English. The language of the talk is the language of the record.</p>
+      <p>Season Two keeps the same three questions: origin, craft, and judgment. Some conversations are held in Chinese, some in English; whichever language a conversation takes is the language of its record.</p>
     ) : (
       <p>第二季将沿着学者的来路，进入研究的手艺，也抵达由经验与思考沉淀而成的见识。部分对话将以中文进行，部分将以英语进行；对话用什么语言，完整记录就用什么语言。</p>
     )}
-    <a class="text-link" href={href}>{en ? 'See the Season Two preview →' : '查看第二季预告 →'}</a>
+    <a class="text-link" href={href}>{cta}</a>
   </div>
   <a class="season-poster" href={href} aria-label={en ? 'Season Two: origin, craft, judgment' : '第二季敬请期待：来路、手艺、见识'}>
     <div class="paper-field"><small>第二季</small><div><b>来路</b><i></i><b>手艺</b><i></i><b>见识</b></div></div>

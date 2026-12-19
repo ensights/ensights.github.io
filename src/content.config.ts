@@ -26,7 +26,14 @@ const episodes = defineCollection({
     portraitScale: z.number().optional(),
     highlights: z.array(z.string()).optional(),
     highlightsEn: z.array(z.string()).optional(),
-    sourceUrl: z.url().optional()
+    sourceUrl: z.url().optional(),
+    // 'upcoming' = recorded, full text not yet published; the site shows a preview.
+    status: z.enum(['published', 'upcoming']).default('published'),
+    recordedOn: z.coerce.date().optional(),
+    location: z.string().optional(),
+    locationEn: z.string().optional(),
+    portraitCredit: z.string().optional(),
+    portraitCreditEn: z.string().optional()
   })
 });
 

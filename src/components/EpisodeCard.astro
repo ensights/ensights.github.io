@@ -7,7 +7,7 @@ const cta = x.cta ?? '阅读全文 →';
   <a class="card-link" href={x.href}>
     <SealCover sealTitle={x.sealTitle} guest={x.guest} episodeNumber={x.episodeNumber} color={x.color} tint={x.tint} image={x.portrait} imagePosition={x.portraitPosition} imageScale={x.portraitScale} wide/>
     <div class="card-body">
-      <p class="eyebrow">{x.eyebrow}</p>
+      <p class="eyebrow">{x.eyebrow}{x.badge && <span class="card-badge">{x.badge}</span>}</p>
       <h3>{x.title}</h3>
       <p>{x.summary}</p>
       <span class="text-link">{cta}</span>

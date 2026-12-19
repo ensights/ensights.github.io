@@ -2,7 +2,7 @@
 import {getCollection, render} from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SealCover from '../../../components/SealCover.astro';
-import {episodeCopy} from '../../../lib/episode';
+import {episodeCopy, isUpcoming} from '../../../lib/episode';
 
 export async function getStaticPaths() {
   return (await getCollection('episodes')).map(episode => ({params: {episode: episode.id}, props: {episode}}));
@@ -22,8 +22,9 @@ const renderedBrief = brief && !englishFull ? await render(brief) : undefined;
 const FullContent = renderedFull?.Content;
 const BriefContent = renderedBrief?.Content;
 const isEnglishRecord = episode.data.primaryLanguage === 'en' && !!englishFull;
+const upcoming = isUpcoming(episode.data);
 ---
-<BaseLayout title={isEnglishRecord ? (englishFull?.data.title ?? copy.title) : (brief?.data.title ?? copy.title)} description={isEnglishRecord ? englishFull?.data.dek : (brief?.data.dek ?? copy.summary)}>
+<BaseLayout title={isEnglishRecord ? (englishFull?.data.title ?? copy.title) : (brief?.data.title ?? copy.title)} description={isEnglishRecord ? englishFull?.data.dek : (brief?.data.dek ?? copy.summary)} image={episode.data.portrait}>
   {isEnglishRecord && FullContent ? (
     <>
       <header class="reading-head">
@@ -48,10 +49,12 @@ const isEnglishRecord = episode.data.primaryLanguage === 'en' && !!englishFull;
           <SealCover sealTitle={episode.data.sealTitle} guest={episode.data.guest} episodeNumber={episode.data.episodeNumber} color={episode.data.sealColor} tint={episode.data.sealTint} image={episode.data.portrait} imagePosition={episode.data.portraitPosition} imageScale={episode.data.portraitScale} priority/>
         </div>
         <div>
-          <p class="eyebrow">Season {episode.data.season} · No. {episode.data.episodeNumber}</p>
+          <p class="eyebrow">Season {episode.data.season} · No. {episode.data.episodeNumber}{upcoming && ' · Coming soon'}</p>
           <h1>{copy.guest}<small>{copy.affiliation}</small></h1>
           <p class="lead">{brief?.data.dek ?? copy.summary}</p>
+          {copy.location && <p class="record-meta">Recorded at {copy.location}{copy.recorded && ` · ${copy.recorded}`}</p>}
           <div class="tags">{copy.fields.map((f: string) => <a href={`/en/interviews/?field=${encodeURIComponent(f)}`}>{f}</a>)}</div>
+          {copy.credit && <p class="photo-credit">{copy.credit}</p>}
         </div>
       </section>
       {BriefContent ? (
@@ -67,12 +70,14 @@ const isEnglishRecord = episode.data.primaryLanguage === 'en' && !!englishFull;
       )}
       {copy.highlights.length > 0 && (
         <aside class="brief-clues">
-          <b>In this conversation</b>
+          <b>{upcoming ? 'What the conversation covers' : 'In this conversation'}</b>
           <ol>{copy.highlights.map((item: string) => <li>{item}</li>)}</ol>
         </aside>
       )}
       <p class="record-note">
-        {episode.data.primaryLanguage === 'zh' ? (
+        {upcoming ? (
+          <>The full interview, in Chinese, is coming soon.</>
+        ) : episode.data.primaryLanguage === 'zh' ? (
           <><a href={chineseHref}>Read the full interview in Chinese</a>. The Chinese text is the record of this conversation; the English page is an editorial brief.</>
         ) : (
           <>This conversation will be recorded in English. A Chinese editorial account will appear on the Chinese site.</>

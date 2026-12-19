@@ -8,15 +8,18 @@ import '../styles/global.css';
 import '../styles/refinement.css';
 
 const en = isEnglishPath(Astro.url.pathname);
-const {title = SITE_NAME, description} = Astro.props;
+const {title = SITE_NAME, description, image} = Astro.props;
 const desc = description ?? (en
   ? 'A long-form interview series on how economists form judgment.'
   : '与经济学家谈学问、时代与选择。');
 const full = title === SITE_NAME ? title : (en ? `${title} · ${SITE_NAME}` : `${title}｜${SITE_NAME}`);
 const origin = Astro.site ?? SITE_URL;
-const canonical = new URL(Astro.url.pathname, origin).href;
-const zhHref = new URL(toChinese(Astro.url.pathname), origin).href;
-const enHref = new URL(toEnglish(Astro.url.pathname), origin).href;
+// GitHub Pages serves every page at its trailing-slash URL, so canonical links point there.
+const withSlash = (path: string) => (path === '/' || path.endsWith('/') ? path : `${path}/`);
+const canonical = new URL(withSlash(Astro.url.pathname), origin).href;
+const zhHref = new URL(withSlash(toChinese(Astro.url.pathname)), origin).href;
+const enHref = new URL(withSlash(toEnglish(Astro.url.pathname)), origin).href;
+const ogImage = image ? new URL(image, origin).href : undefined;
 ---
 <!doctype html>
 <html lang={en ? 'en' : 'zh-CN'}>
@@ -29,6 +32,14 @@ const enHref = new URL(toEnglish(Astro.url.pathname), origin).href;
     <link rel="alternate" hreflang="zh-CN" href={zhHref}>
     <link rel="alternate" hreflang="en" href={enHref}>
     <link rel="alternate" hreflang="x-default" href={zhHref}>
+    <meta property="og:site_name" content={SITE_NAME}>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={full}>
+    <meta property="og:description" content={desc}>
+    <meta property="og:url" content={canonical}>
+    <meta property="og:locale" content={en ? 'en_US' : 'zh_CN'}>
+    {ogImage && <meta property="og:image" content={ogImage}>}
+    <meta name="twitter:card" content="summary">
     <title>{full}</title>
   </head>
   <body>

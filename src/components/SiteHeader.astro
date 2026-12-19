@@ -20,7 +20,6 @@ const active = (href: string) => href === home ? p === home : p === href || p.st
     ) : (
       <>
         <a class:list={{active: active('/interviews')}} href="/interviews">访谈</a>
-        <a class:list={{active: active('/notes')}} href="/notes">手记</a>
         <a class:list={{active: active('/about')}} href="/about">关于</a>
         <a class="subscribe" href="/subscribe">订阅</a>
       </>
